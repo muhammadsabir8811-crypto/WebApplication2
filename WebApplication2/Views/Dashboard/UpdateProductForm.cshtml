@@ -1,0 +1,44 @@
+﻿@using WebApplication2.Models.dto
+@model Productdto
+
+<div>@ViewBag.ErrorMessage</div>
+<div class="container mt-5">
+
+    <h2 class="mb-4">Create Product</h2>
+
+    <form asp-controller="Dashboard" asp-action="Update" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input asp-for="Pname" class="form-control" name="Pname" asp-for="Pname"  placeholder="Enter product name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input asp-for="Description" class="form-control" name="Description" asp-for="Description" placeholder="Enter description" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input asp-for="price" type="number" class="form-control" name="price" asp-for="price" placeholder="Enter price" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Color</label>
+            <input asp-for="color" class="form-control" name="color" asp-for="color" placeholder="Enter color" />
+        </div>
+        <input type="hidden" name="id" asp-for="id" />
+        <button type="submit" class="btn btn-success">
+            Update Product
+        </button>
+
+        <a href="/Dashboard/Index" class="btn btn-secondary">
+            Cancel
+        </a>
+        
+
+    </form>
+
+
+</div>
+

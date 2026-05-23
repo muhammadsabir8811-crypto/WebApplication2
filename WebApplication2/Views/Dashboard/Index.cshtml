@@ -1,0 +1,61 @@
+﻿@using WebApplication2.Models.dto
+@model List<Productdto>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Products Dashboard</h2>
+
+        <a class="btn btn-success" asp-action="product">
+            + Add Product
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-striped table-hover shadow">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Product Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Color</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if(Model.Count>0){
+                foreach(var product in Model)
+                {
+                    <tr>
+                        <td>@product.Pname</td>
+                        <td>@product.Description</td>
+                        <td>@product.price</td>
+                        <td>@product.color</td>
+
+                        <td>
+                            <a asp-action="UpdateProductForm" asp-route-id="@product.id" class="btn btn-primary btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="DeleteButton" asp-route-productid ="@product.id" class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    
+                }
+            }
+
+            
+
+          
+                    
+
+        </tbody>
+
+    </table>
+
+</div>
